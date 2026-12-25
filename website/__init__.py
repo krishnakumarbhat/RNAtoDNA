@@ -1,6 +1,7 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
-from os import path
+from os import environ, path
+from secrets import token_hex
 from flask_login import LoginManager
 
 db = SQLAlchemy()
@@ -9,7 +10,8 @@ DB_NAME = "database.db"
 
 def create_app():
     app = Flask(__name__)
-    app.config['SECRET_KEY'] = 'hjshjhdjah kjshkjdhjs'
+    # Without SECRET_KEY every start gets a new key, and users have to log in again.
+    app.config['SECRET_KEY'] = environ.get('SECRET_KEY') or token_hex(32)
     app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{DB_NAME}'
     db.init_app(app)
 

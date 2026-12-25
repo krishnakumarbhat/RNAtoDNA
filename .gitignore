@@ -1,0 +1,5 @@
+instance/
+*.db
+__pycache__/
+converted_DNA_from*
+.env
